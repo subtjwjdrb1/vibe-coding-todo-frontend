@@ -1,6 +1,16 @@
 import type { Todo, CreateTodoData, UpdateTodoData } from '../types/todo';
 
-const API_BASE_URL = '/api/todos';
+// 개발 환경에서는 프록시 사용 (/api), 프로덕션에서는 직접 백엔드 URL 사용
+const getApiBaseUrl = () => {
+  // 프로덕션 환경에서는 환경변수에서 백엔드 URL을 가져옴
+  if (import.meta.env.VITE_BACKEND_URL) {
+    return `${import.meta.env.VITE_BACKEND_URL}/api/todos`;
+  }
+  // 개발 환경에서는 프록시 사용
+  return '/api/todos';
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 // 모든 할일 조회
 export async function getAllTodos(): Promise<Todo[]> {
